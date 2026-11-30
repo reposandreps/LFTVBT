@@ -4,6 +4,10 @@
 
 [**Explore the interactive device preview →**](https://reposandreps.github.io/LFTVBT/)
 
+If you'd like to follow development, ask questions, access resources or get involved, I've set up a Discord server for LFTVBT.
+
+[**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
+
 ## Making velocity-based training more accessible and convenient
 
 Velocity-based training (VBT) is a pretty cool tool to have in your training toolbox.
