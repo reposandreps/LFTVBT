@@ -7,18 +7,33 @@ status: current
 
 [Download LFTVBT](https://reposandreps.github.io/LFTVBT/get-started.html#android) · [Install the sensor firmware](firmware-installation.md)
 
-You need Android 11 or newer. LFTVBT is an experimental data collector, not a validated velocity meter. Check the download page for availability before starting.
+You need Android 11 or newer. LFTVBT is an experimental data collector, not a validated velocity meter. Check the download page for availability before starting. The screenshots are from Android 11; prompts can look different on your phone.
 
 ## Install
 
-1. On your phone, open the download page and tap **Download Android app**.
+1. On your phone, open the download page and tap **Download Android app**. If the browser warns about APK downloads, confirm only if you are downloading from the official LFTVBT page.
 2. Open the downloaded APK (Android installation file) from your browser or Downloads folder.
-3. If prompted, allow your browser or file manager to install the app. Only do this for a download from the official LFTVBT page.
-4. Tap **Install**, then **Open**. You can turn the installation permission off again afterwards.
+3. If Android asks for permission, tap **Settings**, enable **Allow from this source**, then go back.
+
+   <img src="android-guide/images/allow-install-source.png" width="360" alt="Android settings showing Allow from this source enabled for Chrome">
+
+4. Tap **Install**.
+
+   <img src="android-guide/images/install-confirm.png" width="360" alt="Android installation confirmation for LFTVBT">
+
+5. If Google Play Protect recommends a scan, tap **Scan app** and continue only if it reports that the app is safe.
+
+   <img src="android-guide/images/play-protect-scan.png" width="310" alt="Google Play Protect offering to scan LFTVBT">
+
+6. When installation finishes, tap **Open**. Turn off the browser's installation permission again in Settings if you enabled it.
+
+   <img src="android-guide/images/install-complete.png" width="360" alt="Android confirms LFTVBT installed, with the Open button">
 
 ## Update
 
-Export important recordings first. Download and open the new APK from the same page, then tap **Update** if prompted. Do not uninstall LFTVBT, as this can delete your recordings. Check that they are still present after updating.
+Export important recordings first. Download and open the new APK from the same page. Confirm that Android offers an update to the existing LFTVBT app, then tap **Install** or **Update**. Do not uninstall LFTVBT, as this can delete your recordings. Check that they are still present afterwards.
+
+<img src="android-guide/images/update-confirm.png" width="360" alt="Android asks to update LFTVBT and says existing data will not be lost">
 
 ## Connect
 
