@@ -9,17 +9,27 @@ status: current
 
 You need an **M5StickS3** (not an M5StickC or another model), a computer with Chrome or Edge, and a USB data cable. Firmware is the software that runs on the device. Installation replaces the existing firmware. Check the installer page for availability before starting.
 
-## Install
+## Install or update
 
 1. Finish recording and save your recordings in the phone app.
 2. Connect the M5StickS3 to your computer by USB.
 3. Open the installer page and choose **Install firmware**.
-4. Select the device in the browser's connection prompt and follow the instructions. Erasing the device can remove existing settings. Do not disconnect or power off during installation.
-5. Wait for installation to finish and the LFTVBT screen to appear. Disconnect the cable and connect from the phone app using the device ID.
+4. Select the M5StickS3 in the browser's connection prompt (it may be called USB JTAG/serial debug unit). Click **Connect**.
+5. Choose **Install LFTVBT M5StickS3**.
 
-## Update
+   <img src="firmware-guide/images/install-menu.png" width="330" alt="LFTVBT M5StickS3 installation menu">
 
-Repeat the installation steps with the current firmware. Do not erase settings for an ordinary update.
+6. Leave **Erase device** unchecked for a normal installation or update. Click **Next**.
+
+   <img src="firmware-guide/images/erase-option.png" width="500" alt="Erase device checkbox left unchecked">
+
+7. Confirm by clicking **Install**. Do not disconnect or power off during installation.
+
+   <img src="firmware-guide/images/confirm-installation.png" width="360" alt="Firmware installation confirmation">
+
+8. Wait until installation is complete and the device shows the LFTVBT screen. Close the installer, disconnect the cable and connect from the phone app.
+
+   <img src="firmware-guide/images/installation-complete.png" width="300" alt="Installation complete">
 
 ## If installation fails
 
