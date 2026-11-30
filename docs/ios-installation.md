@@ -117,7 +117,7 @@ Open AltStore → **Sources → +**, paste the address and tap **Add Source**.
 Once the source is added:
 
 1. Select **LFTVBT** in the source or **Browse** tab and tap the install button (**FREE**).
-2. Sign in with the same Apple Account if asked. Choose **Keep App Extensions** if prompted.
+2. Sign in with the same Apple Account if asked. Choose **Keep App Extensions** if prompted to retain the recording Live Activity.
 3. When installation finishes, tap **Open** or launch LFTVBT from your Home Screen.
 
 <img src="ios-guide/images/lftvbt-installed.svg" width="400" alt="Actual LFTVBT listing in AltStore showing Open after installation">
@@ -155,7 +155,7 @@ To install a new version, open **My Apps** and tap the available **Update** butt
 | AltStore does not open | Check [step 2](#2-allow-altstore-to-run-on-your-iphone). If AltStore has expired, reinstall it using your computer without deleting the existing app. |
 | No Remote AltServer option | Check that AltStore Classic is version 2.3 or newer and update using official AltServer if necessary. |
 | Remote server unavailable or cannot connect | Check Wi-Fi (not mobile data), open LocalDevVPN and confirm it is connected. Restart the iPhone if necessary. In AltStore Settings → Remote AltServer → Choose Server, try another built-in server. |
-| No free app slots or App IDs | Free accounts have limits on installed apps and extensions. Ask for help before removing other apps. |
+| No free app slots or App IDs | Free accounts allow three active sideloaded apps (including AltStore) and ten App IDs. Extensions use IDs too. Ask for help before removing apps. |
 | LFTVBT is missing from Browse | Check that the source was added under Sources and that the URL is correct. Refresh AltStore's catalogue. |
 | LFTVBT has expired | Try **Refresh All** over Wi-Fi with LocalDevVPN connected. Do not delete LFTVBT. |
 
