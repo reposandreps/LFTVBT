@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started | LFTVBT</title>
+<meta name="theme-color" content="#001c35">
+<style>
+:root{color-scheme:dark;--cyan:#00b9f4;--white:#f0f8ff;--dim:#abc4d5}
+*{box-sizing:border-box}
+body{background:#0e1620;color:var(--white);margin:0;padding:24px 18px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:auto} h1{font-size:30px;margin:6px 0} h2{font-size:20px;margin:0 0 8px} p,ol{color:var(--dim);margin:8px 0} a{color:var(--cyan);text-underline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:0 0 20px}
+section{padding:18px;border:1px solid #294154;border-radius:12px;background:#121e2b;margin:14px 0}
+.action{display:inline-block;background:var(--cyan);color:#001c35;font-weight:750;padding:12px 17px;border-radius:7px;text-decoration:none;border:0;font:inherit;cursor:pointer}
+.action:focus-visible,a:focus-visible{outline:2px solid #ffdf5a;outline-offset:3px}
+.meta{font-size:13px;color:var(--dim)} [hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<nav aria-label="LFTVBT resources"><a href="./">Device preview</a><a href="https://github.com/reposandreps/LFTVBT">Project overview</a><a href="https://discord.gg/b9uUA4tuAM">Testing community</a></nav>
+<h1>Get started with LFTVBT</h1>
+<p>LFTVBT records raw motion data for experimental velocity-based training research. It is not yet a validated velocity meter.</p>
+<nav aria-label="Installation options"><a href="#firmware">M5StickS3</a><a href="#android">Android</a><a href="#iphone">iPhone</a></nav>
+<section id="firmware"><h2>M5StickS3 firmware</h2>
+<p>On a computer, open this page in Chrome or Edge. Use a USB cable that supports data, not just charging.</p>
+<p>Save your recordings before installing or updating firmware. <a href="https://github.com/reposandreps/LFTVBT/blob/main/docs/firmware-installation.md">Firmware installation and recovery guide</a>.</p>
+<p id="firmware-status" role="status">Firmware download not yet available here.</p>
+<esp-web-install-button id="firmware-button" hidden><button class="action" slot="activate">Install firmware</button><span slot="unsupported">Open this page in a supported desktop browser, such as Chrome or Edge.</span></esp-web-install-button>
+<p id="firmware-details" class="meta" hidden></p>
+<p class="meta">M5StickS3 only. Installation can replace existing device firmware and settings. Do not disconnect during installation.</p>
+</section>
+<section id="android"><h2>Android app</h2>
+<p>Android 11 or newer. Open this page on your phone. Install updates over the existing LFTVBT app; uninstalling can delete recordings. <a href="https://github.com/reposandreps/LFTVBT/blob/main/docs/android-installation.md">Android installation guide</a>.</p>
+<p id="android-status" role="status">Android download not yet available here.</p>
+<a id="android-button" class="action" hidden>Download Android app</a>
+<p id="android-details" class="meta" hidden></p>
+</section>
+<section id="iphone"><h2>iPhone</h2><p>Use AltStore to install and refresh the experimental iPhone app.</p><a class="action" href="https://github.com/reposandreps/LFTVBT/blob/main/docs/ios-installation.md">iPhone installation guide</a></section>
+<section id="help"><h2>Guides and support</h2><p><a href="https://discord.gg/b9uUA4tuAM">Apply to join the LFTVBT Discord</a> · <a href="https://github.com/reposandreps/LFTVBT/releases">Previous releases, release notes and checksums</a></p></section>
+<noscript><p>Enable JavaScript to load current downloads and the firmware installer.</p></noscript>
+</main>
+<script>
+(async function () {
+  try {
+    const response = await fetch("downloads.json", {cache:"no-cache"});
+    if (!response.ok) return;
+    const data = await response.json();
+    const validVersion = value => typeof value === "string" && /^\d+\.\d+\.\d+$/.test(value);
+    const validDigest = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+    if (data.android && validVersion(data.android.version) && validDigest(data.android.sha256) && Number.isInteger(data.android.version_code) && data.android.version_code >= 2 && data.android.protocol === 4 && data.android.min_android === 11 && data.android.url === `https://github.com/reposandreps/LFTVBT/releases/download/android-v${data.android.version}/LFTVBT.apk`) {
+      const button = document.getElementById("android-button");
+      button.href = data.android.url;
+      button.hidden = false;
+      document.getElementById("android-status").hidden = true;
+      const details = document.getElementById("android-details");
+      details.textContent = "Version " + data.android.version + " · Android 11 or newer";
+      details.hidden = false;
+    }
+    if (data.firmware && validVersion(data.firmware.version) && validDigest(data.firmware.sha256) && data.firmware.hardware === "M5StickS3" && data.firmware.protocol === 4 && data.firmware.manifest === `firmware/firmware-v${data.firmware.version}/manifest.json`) {
+      const button = document.getElementById("firmware-button");
+      button.setAttribute("manifest", data.firmware.manifest);
+      const status = document.getElementById("firmware-status");
+      status.textContent = "Loading firmware installer…";
+      try {
+        await import("https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module");
+        await Promise.race([customElements.whenDefined("esp-web-install-button"), new Promise((_, reject) => setTimeout(() => reject(new Error("Installer unavailable")), 8000))]);
+        button.hidden = false;
+        status.hidden = true;
+      } catch (_) {
+        status.textContent = "Installer could not load. Try again in Chrome or Edge, or see the firmware guide.";
+      }
+      const details = document.getElementById("firmware-details");
+      details.textContent = "Version " + data.firmware.version + " · M5StickS3";
+      details.hidden = false;
+    }
+  } catch (error) { /* Leave unavailable messages visible; never guess a download. */ }
+})();
+</script>
+</body></html>

@@ -20,9 +20,12 @@ If you'd like to follow development, ask questions or contribute data, join the 
 
 ### Testing LFTVBT
 
+[**Get started: install LFTVBT →**](https://reposandreps.github.io/LFTVBT/get-started.html)
+
 - **iPhone:** [Install, update and refresh LFTVBT](docs/ios-installation.md).
-- **Android and device firmware:** ask in the Discord for the current testing builds and setup instructions.
-- [iOS test builds and release notes](https://github.com/reposandreps/LFTVBT/releases).
+- **Android:** [Install and update LFTVBT](docs/android-installation.md).
+- **M5StickS3:** [Install and update device firmware](docs/firmware-installation.md).
+- [Test builds and release notes](https://github.com/reposandreps/LFTVBT/releases).
 
 ## Hardware
 
