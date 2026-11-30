@@ -5,6 +5,8 @@ status: current
 
 # Install LFTVBT on your iPhone
 
+[Project overview](../README.md) · [Refresh or update](#5-keep-lftvbt-working-and-install-updates) · [Troubleshooting](#if-something-goes-wrong)
+
 Install the experimental LFTVBT iPhone app using **AltStore Classic**. Installation is free. No paid Apple Developer membership or jailbreak is required.
 
 ## Before you start
@@ -144,6 +146,8 @@ To refresh:
 AltStore attempts to refresh apps in the background, but check every few days and refresh manually before either app expires. You can disconnect LocalDevVPN after refreshing or updating; LFTVBT does not need it to record training data.
 
 To install a new version, open **My Apps** and tap the available **Update** button for LFTVBT. Use the same Apple Account and keep the extensions.
+
+See the [iOS release notes](https://github.com/reposandreps/LFTVBT/releases) for changes in each test build.
 
 **Do not delete LFTVBT before updating or refreshing.** Deleting the app can remove your recordings. Export important recordings before updating.
 

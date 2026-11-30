@@ -63,6 +63,8 @@
   .velocityControls label{font-size:12px;color:#abc4d5;display:inline-flex;align-items:center;gap:6px}
   .liveStatus{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--yellow)}
   .led{width:7px;height:7px;background:var(--yellow);border-radius:1px}
+  .projectLinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:13px}
+  .projectLinks a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
   @media(max-width:850px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:550px){body{padding:13px}.scroller{min-height:245px}.preview{padding:12px 4px}.head h1{font-size:21px}.action{padding:7px 8px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -74,6 +76,11 @@
  <div><div class="kicker">BY LIFTALYTICS</div><h1>LFTVBT</h1><p>Barbell velocity tracker · Interactive display concept</p></div>
  <div class="note-chip">240 × 135 · Landscape</div>
 </div>
+<nav class="projectLinks" aria-label="LFTVBT resources">
+ <a href="https://github.com/reposandreps/LFTVBT">Project overview</a>
+ <a href="https://github.com/reposandreps/LFTVBT/blob/main/docs/ios-installation.md">iPhone installation guide</a>
+ <a href="https://discord.gg/b9uUA4tuAM">Join the testing community</a>
+</nav>
 <section class="preview" aria-label="Interactive display preview">
  <div class="scroller">
   <div class="device" id="device">
