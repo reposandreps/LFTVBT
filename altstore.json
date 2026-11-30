@@ -1,0 +1,37 @@
+{
+  "name": "LFTVBT",
+  "subtitle": "Experimental iOS collector",
+  "description": "Early testing builds for the LFTVBT motion-sensor project. Not a validated velocity measurement product.",
+  "website": "https://reposandreps.github.io/LFTVBT/",
+  "apps": [
+    {
+      "name": "LFTVBT",
+      "bundleIdentifier": "org.lftvbt.collector",
+      "developerName": "LFTVBT",
+      "subtitle": "Record raw training data",
+      "localizedDescription": "Experimental collector for the M5StickS3 LFTVBT sensor. Records raw motion data, optional reference-device data and training video for offline analysis. For development testing; recording reliability and velocity accuracy are not yet qualified.",
+      "iconURL": "https://github.com/reposandreps/LFTVBT/releases/download/ios-v0.2-b2-20261130/LFTVBT-icon.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.2",
+          "buildVersion": "2",
+          "date": "2026-11-30",
+          "localizedDescription": "Experimental build with updated rolling acknowledgement and recovery handling. Physical verification pending.",
+          "downloadURL": "https://github.com/reposandreps/LFTVBT/releases/download/ios-v0.2-b2-20261130/LFTVBT.ipa",
+          "size": 914490,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Connect to the LFTVBT motion sensor and record raw training data.",
+          "NSCameraUsageDescription": "Record original training videos alongside raw motion data.",
+          "NSPhotoLibraryAddUsageDescription": "Save original training videos to Photos."
+        }
+      }
+    }
+  ],
+  "news": []
+}
