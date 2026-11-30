@@ -1,28 +1,31 @@
-# Install and update LFTVBT on Android
+---
+type: how-to
+status: current
+---
 
-[Get the current Android app](https://reposandreps.github.io/LFTVBT/get-started.html#android) · [Device firmware guide](firmware-installation.md) · [iPhone guide](ios-installation.md)
+# Install LFTVBT on Android
 
-You need an Android phone running Android 11 or later. LFTVBT is an experimental raw motion collector, not a validated velocity meter. An APK is an Android app installation file.
+[Download LFTVBT](https://reposandreps.github.io/LFTVBT/get-started.html#android) · [Install the sensor firmware](firmware-installation.md)
 
-## First installation
+You need Android 11 or newer. LFTVBT is an experimental data collector, not a validated velocity meter. Check the download page for availability before starting.
 
-1. On your phone, open the [Get Started page](https://reposandreps.github.io/LFTVBT/get-started.html#android). If the download is not available, check back or ask in the [testing community](https://discord.gg/b9uUA4tuAM).
-2. Tap **Download Android app**. When the download finishes, open the APK from your browser's downloads or your phone's Downloads folder.
-3. Android may ask whether to allow this browser or file manager to install apps. Follow the system prompts only if you downloaded the APK from the official LFTVBT link. You can turn that permission off again after installation.
-4. Tap **Install**, then **Open**. If Android blocks the installation, check the advice below rather than disabling device protections.
+## Install
 
-## Updates
+1. On your phone, open the download page and tap **Download Android app**.
+2. Open the downloaded APK (Android installation file) from your browser or Downloads folder.
+3. If prompted, allow your browser or file manager to install the app. Only do this for a download from the official LFTVBT page.
+4. Tap **Install**, then **Open**. You can turn the installation permission off again afterwards.
 
-Export important recordings first. Download the current APK from the same Get Started page and open it. Tap **Update** if prompted. Do not uninstall LFTVBT: uninstalling can delete recordings. Open the updated app and check that your recordings are still present.
+## Update
 
-## Connect to the device
+Export important recordings first. Download and open the new APK from the same page, then tap **Update** if prompted. Do not uninstall LFTVBT, as this can delete your recordings. Check that they are still present after updating.
 
-Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow the app's nearby-device permission when prompted. Select the matching device ID and connect from within LFTVBT. No system Bluetooth pairing is needed.
+## Connect
+
+Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow nearby-device access when prompted. Select the matching device ID and connect in LFTVBT. No system Bluetooth pairing is needed.
 
 ## If installation fails
 
-- Check that your phone runs Android 11 or newer and has free storage.
-- If the system reports that an update is incompatible or blocked by developer verification, contact the testing community. Do not uninstall the existing app or turn off Play Protect to resolve it.
-- Re-download the official APK if the file is incomplete.
+Check your Android version, free storage and that the download finished. If Android blocks the installation or update, ask for help before uninstalling the app or changing security settings.
 
 [Release notes and checksums](https://github.com/reposandreps/LFTVBT/releases) · [Testing community](https://discord.gg/b9uUA4tuAM)
