@@ -19,7 +19,7 @@ You need an **M5StickS3** (not an M5StickC or another model), a computer with Ch
 
    <img src="firmware-guide/images/install-menu.png" width="330" alt="LFTVBT M5StickS3 installation menu">
 
-6. Leave **Erase device** unchecked for a normal installation or update. Click **Next**.
+6. Leave **Erase device** unchecked for a normal installation or update. For a clean installation, select it only if you are happy to lose all existing device data and settings. Click **Next**.
 
    <img src="firmware-guide/images/erase-option.png" width="500" alt="Erase device checkbox left unchecked">
 
