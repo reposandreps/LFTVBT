@@ -18,7 +18,11 @@ If you'd like to follow development, ask questions or contribute data, join the 
 
 [**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
 
-Already testing on an iPhone? See the [iPhone installation guide](docs/ios-installation.md).
+### Testing LFTVBT
+
+- **iPhone:** [Install, update and refresh LFTVBT](docs/ios-installation.md).
+- **Android and device firmware:** ask in the Discord for the current testing builds and setup instructions.
+- [iOS test builds and release notes](https://github.com/reposandreps/LFTVBT/releases).
 
 ## Hardware
 
