@@ -29,6 +29,8 @@ Open [altstore.io](https://altstore.io/) on your computer. Scroll to **AltStore 
 
 **Choose Classic, not AltStore PAL.** PAL is a different app marketplace and cannot install this version of LFTVBT.
 
+Follow only the instructions for your computer: [Mac](#on-a-mac) or [Windows](#on-a-windows-pc). Then continue to [step 2](#2-allow-altstore-to-run-on-your-iphone).
+
 ### On a Mac
 
 1. Download AltServer from the [official download page](https://altstore.io/).
