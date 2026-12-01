@@ -4,6 +4,8 @@ The [LFTVBT licence and Required Notice](LICENSING.md) cover original project-co
 
 ## Firmware 0.1.0
 
+The [original firmware application source and build configuration](source/firmware/) are available. The third-party corresponding-source package and relinking qualification remain outstanding.
+
 - Arduino-ESP32 2.0.17 (PlatformIO framework package `3.20017.241212+sha.dcc1105b`): [LGPL 2.1 text](licenses/Arduino-ESP32-LGPL-2.1.md). Applicable file-level terms and underlying ESP-IDF component licences remain intact. Users retain the rights to modify the LGPL library and relink the application, including reverse engineering for debugging such modifications. The complete corresponding source and relinking materials for this exact release are not yet provided here; this is an outstanding obligation, not a completed source offer.
 - M5Unified (`96576a14247ddc935149145aa6b51943464120f1`): [MIT notice](licenses/M5Unified-96576a1-MIT.txt).
 - M5GFX 0.3.0: [MIT notice](licenses/M5GFX-0.3.0-MIT.txt); upstream includes [Adafruit font library notice](licenses/M5GFX-GFXFF-license.txt) and [/efont/ notice](licenses/M5GFX-efont-copyright.txt). These additional notices are included conservatively while the retained font sections are reviewed.
