@@ -5,7 +5,7 @@ status: current
 
 # Install LFTVBT on Android
 
-[Download LFTVBT](https://reposandreps.github.io/LFTVBT/get-started.html#android) · [Install the sensor firmware](firmware-installation.md)
+[Download LFTVBT](https://reposandreps.github.io/LFTVBT/get-started.html#android) · [Install the sensor firmware](firmware-installation.md) · [iPhone installation](ios-installation.md)
 
 You need Android 11 or newer. LFTVBT is an experimental data collector, not a validated velocity meter. Check the download page for availability before starting. The screenshots are from Android 11; prompts can look different on your phone.
 
