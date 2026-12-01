@@ -22,13 +22,13 @@ The same notices apply to the individual firmware parts and merged recovery imag
 
 [Application source and build configuration](https://github.com/reposandreps/LFTVBT/tree/fbb699e1c2b6480e46a499d63be21cdcfd1fe9b3/source/android).
 
-The APK contains AndroidX (including Compose and CameraX) and Kotlin coroutines. It contains Apache-2.0 licence copies under META-INF. The complete resolved dependency and native library notice inventory is still being reviewed. [Apache-2.0 text](licenses/NimBLE-Arduino-2.5.2-LICENSE.txt) is also supplied here; this does not establish that every Android component uses that licence.
+The released APK contains AndroidX (including Compose and CameraX) and Kotlin coroutines. See the [actual APK dependency evidence](licenses/Android-0.1.1-inventory.md) with 75 packaged version markers and 12 native library hashes. [Apache-2.0 text extracted from the APK](licenses/Android-0.1.1-Apache-2.0.txt) and Kotlin coroutines 1.11.0 [licence](licenses/Kotlinx-coroutines-1.11.0-LICENSE.txt) and [NOTICE](licenses/Kotlinx-coroutines-1.11.0-NOTICE.txt) are supplied. The complete resolved dependency graph, unmarked artifacts and native library provenance still require verification.
 
 ## iOS 0.2 (builds 2 and 3)
 
 Application source: [build 2](https://github.com/reposandreps/LFTVBT/tree/475d0f732e78713acf85e6f42a28dba2a99e9901/source/ios) and [build 3](https://github.com/reposandreps/LFTVBT/tree/fbb699e1c2b6480e46a499d63be21cdcfd1fe9b3/source/ios).
 
-Both released IPAs use ZIPFoundation 0.9.20. [MIT licence and copyright notice](licenses/ZIPFoundation-0.9.20-MIT.txt), Copyright (c) 2017-2025 Thomas Zoechling. This is separate from LFTVBT's own licence. Apple system frameworks are not redistributed as part of these IPAs.
+Both released IPAs use ZIPFoundation 0.9.20. [MIT licence and copyright notice](licenses/ZIPFoundation-0.9.20-MIT.txt), Copyright (c) 2017-2025 Thomas Zoechling. This is separate from LFTVBT's own licence. Apple system frameworks are not redistributed as part of these IPAs. The MIT notice is provided with the public distribution documentation; the existing IPA files do not contain a separate licence entry. Future builds should also bundle the notice.
 
 ## Browser installer
 
