@@ -147,7 +147,7 @@ function playCue(name){
   const attempt=clip.play();if(attempt?.catch)attempt.catch(()=>{});
 }
 
-const SPLASH_WAVE_DURATION=750;
+
 const {C,box,line,text,status,nextButton,chrome,buttonA,drawSplash,SPLASH_WAVE_DURATION}=LFTVBTPreview.createDrawingHelpers(()=>({bleConnected,batteryPct,charging}));
 function drawReady(g){
   chrome(g,'menu');
