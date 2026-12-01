@@ -6,6 +6,7 @@
 <title>LFTVBT — Barbell Velocity Tracker UI</title>
 <meta name="description" content="Explore the LFTVBT barbell velocity tracker interface: a compact, interactive M5StickS3-inspired device concept by Liftalytics.">
 <meta name="theme-color" content="#001c35">
+<link rel="stylesheet" href="assets/device-preview.css">
 <style>
   :root{color-scheme:dark;--navy:#001c35;--cyan:#00b9f4;--yellow:#ffdf5a;--white:#f0f8ff;--dim:#9dbbcf}
   *{box-sizing:border-box}
@@ -20,13 +21,8 @@
   .preview{background:#121e2b;border:1px solid #294154;border-radius:12px;padding:18px 10px 17px}
   .scroller{overflow-x:auto;overflow-y:hidden;display:flex;justify-content:flex-start;padding:20px 7px 23px;min-height:250px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   /* Exact same screen geometry as the hardware photo, in logical pixel proportions. */
-  .device{--scale:1;position:relative;flex:0 0 auto;margin-inline:auto;width:calc(466px * var(--scale));height:calc(232px * var(--scale));background:linear-gradient(160deg,#373c43,#252b32);border:calc(2px * var(--scale)) solid #56616a;border-radius:calc(31px * var(--scale));box-shadow:0 12px 32px #02070a80,inset 0 0 0 calc(3px * var(--scale)) #222b34}
-  .display{position:absolute;left:calc(42px * var(--scale));top:calc(40px * var(--scale));border:calc(6px * var(--scale)) solid #101a23;background:#001c35;border-radius:calc(7px * var(--scale));box-shadow:0 0 0 calc(2px * var(--scale)) #4a565d;line-height:0}
-  canvas.mainCanvas{display:block;width:calc(240px * var(--scale));height:calc(135px * var(--scale));image-rendering:pixelated;background:var(--navy);filter:brightness(1)}
   .hardware-btn{cursor:pointer;position:absolute;transition:filter .12s,transform .12s;border:0}
   .hardware-btn:hover,.hardware-btn:focus-visible{outline:calc(2px * var(--scale)) solid var(--yellow);outline-offset:3px;filter:brightness(1.2)}
-  .hardware-btn.a{background:#147fe9;left:calc(353px * var(--scale));top:calc(62px * var(--scale));width:calc(22px * var(--scale));height:calc(108px * var(--scale));border-radius:calc(11px * var(--scale));box-shadow:inset calc(2px * var(--scale)) 0 calc(3px * var(--scale)) #57b6ff,0 0 0 calc(3px * var(--scale)) #152536}
-  .hardware-btn.b{background:#10161e;left:calc(205px * var(--scale));top:calc(-6px * var(--scale));width:calc(74px * var(--scale));height:calc(9px * var(--scale));border-radius:calc(4px * var(--scale));box-shadow:inset 0 1px #556675}
   .legend{display:flex;flex-wrap:wrap;align-items:center;gap:11px;justify-content:space-between;margin:0 10px 5px}
   .legendBtns,.legendZoom{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   button,select{font:inherit}
@@ -127,10 +123,10 @@
 </div>
 </div>
 </div>
+<script src="assets/device-preview.js"></script>
 <script>
 (()=>{
 'use strict';
-const C={bg:'#001c35',cyan:'#00b9f4',yellow:'#ffdf5a',white:'#f0f8ff',muted:'#96b7cb',panel:'#062b47',stroke:'#20516d',soft:'#4f819b'};
 const sc=document.getElementById('screen'), ctx=sc.getContext('2d',{alpha:false});
 let page='splash',menuIndex=0,settingsIndex=0,liftIndex=0,selectedLift=0,soundOn=true,volume=3,brightness=5,sleep=false,poweredOff=false,calibrated=false,calStarted=0,calStep=0,calLevels=[30,48,28,59,40,34],bleConnected=true,batteryPct=78,charging=false;
 let lastStep=0, lastChargingDraw=0, splashStart=performance.now(),powerOption=0;
@@ -152,94 +148,7 @@ function playCue(name){
 }
 
 const SPLASH_WAVE_DURATION=750;
-function box(g,x,y,w,h,fill,stroke=C.stroke,cut=3){
-  x=Math.round(x);y=Math.round(y);w=Math.round(w);h=Math.round(h);cut=Math.round(cut);
-  g.beginPath();g.moveTo(x+cut,y);g.lineTo(x+w-cut,y);g.lineTo(x+w,y+cut);g.lineTo(x+w,y+h-cut);g.lineTo(x+w-cut,y+h);g.lineTo(x+cut,y+h);g.lineTo(x,y+h-cut);g.lineTo(x,y+cut);g.closePath();g.fillStyle=fill;g.fill();
-  if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
-}
-function line(g,x,y,w,color){g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),Math.round(w),1)}
-function text(g,s,x,y,size=12,color=C.white,weight=600){g.textBaseline='top';g.font=`${weight} ${size}px Arial, Helvetica, sans-serif`;g.fillStyle=color;g.fillText(s,x,y)}
-function status(g,now=performance.now()){
-  // A compact Bluetooth rune: narrower rear diagonal strokes keep its form clear.
-  const col=bleConnected?C.cyan:C.yellow;
-  g.save();g.strokeStyle=col;g.lineWidth=1.45;g.lineCap='square';g.lineJoin='miter';
-  g.beginPath();
-  g.moveTo(16,4);g.lineTo(16,20);
-  g.moveTo(16,4);g.lineTo(21,9);g.lineTo(12,16);
-  g.moveTo(16,20);g.lineTo(21,15);g.lineTo(12,8);
-  g.stroke();
-  if(!bleConnected){g.strokeStyle=C.yellow;g.lineWidth=1.7;g.beginPath();g.moveTo(10,20);g.lineTo(22,4);g.stroke()}
-  g.restore();
-
-  const color=batteryPct<20&&!charging?C.yellow:C.cyan;
-  g.fillStyle=color;
-  // 17 x 11 body + a 2px tip; no exact numerical percentage on screen.
-  g.fillRect(31,8,1,10);g.fillRect(32,7,16,1);g.fillRect(32,18,16,1);g.fillRect(48,8,1,10);g.fillRect(49,11,2,5);
-  const fillPct=charging?((now/3000)%1):batteryPct/100;
-  const fillWidth=Math.max(0,Math.min(12,Math.round(fillPct*12)));
-  if(fillWidth>0)g.fillRect(34,10,fillWidth,6);
-  if(charging){
-    // Tiny lightning accent, deliberately outside the battery case.
-    g.fillStyle=C.yellow;
-    g.beginPath();g.moveTo(55,7);g.lineTo(52,13);g.lineTo(55,13);g.lineTo(53,19);g.lineTo(60,11);g.lineTo(56,11);g.lineTo(59,7);g.closePath();g.fill();
-  }
-}
-function nextButton(g,action='menu'){
-  // Top side intentionally FLAT to meet the device screen edge. The bottom corners are pixel-cut.
-  const x=218,y=0,w=22,h=19;
-  g.fillStyle=C.cyan;
-  g.beginPath();g.moveTo(x,y);g.lineTo(240,y);g.lineTo(240,y+16);g.lineTo(237,y+19);g.lineTo(x+3,y+19);g.lineTo(x,y+16);g.closePath();g.fill();
-  g.fillStyle=C.bg;
-  if(action==='menu'){
-    for(let i=0;i<3;i++)g.fillRect(224,5+i*4,10,2);
-  }else{
-    // Same right-facing play/next motif as on the A control.
-    g.beginPath();g.moveTo(226,4);g.lineTo(233,9.5);g.lineTo(226,15);g.closePath();g.fill();
-  }
-}
-function chrome(g,action='menu'){
-  g.fillStyle=C.bg;g.fillRect(0,0,240,135);
-  status(g);nextButton(g,action);
-}
-function buttonA(g,kind='go'){
-  // Narrow symbol-only strip with zero right margin, beside physical front A.
-  // Icon language: triangle = go/select, square = stop, tick = confirm,
-  // dot triplet = wait while calibration samples.
-  const x=227,y=55,w=13,h=34;
-  g.fillStyle=C.yellow;
-  g.beginPath();g.moveTo(x+3,y);g.lineTo(240,y);g.lineTo(240,y+h);g.lineTo(x+3,y+h);g.lineTo(x,y+h-3);g.lineTo(x,y+3);g.closePath();g.fill();
-  g.fillStyle=C.bg;
-  if(kind==='stop')g.fillRect(230,68,8,8);
-  else if(kind==='done'){
-    g.strokeStyle=C.bg;g.lineWidth=2;g.lineCap='square';g.beginPath();g.moveTo(229,72);g.lineTo(232,75);g.lineTo(238,67);g.stroke();g.lineWidth=1;
-  }else if(kind==='wait'){
-    for(let j=0;j<3;j++)g.fillRect(232,64+j*6,4,3);
-  }else{
-    g.beginPath();g.moveTo(230,66);g.lineTo(238,72);g.lineTo(230,78);g.closePath();g.fill();
-  }
-}
-function drawSplash(g,waveAge=Infinity){
-  g.fillStyle=C.bg;g.fillRect(0,0,240,135);
-  // Six 21px bars span roughly the width of the LFTVBT wordmark.
-  // One travelling lift-and-settle wave; the base stays anchored at y=54.
-  const heights=[15,23,30,35,28,20], width=21, gap=6, left=42, base=54;
-  heights.forEach((rest,i)=>{
-    const phase=waveAge-i*65;
-    const wave=phase>0 && phase<355 ? Math.round(8*Math.sin(Math.PI*phase/355)) : 0;
-    const h=rest+wave;
-    box(g,left+i*(width+gap),base-h,width,h,i===5?C.yellow:C.cyan,null,2);
-  });
-  const sz=36;
-  g.font=`800 ${sz}px Arial, Helvetica, sans-serif`;
-  const lftWidth=g.measureText('LFT').width, vbtWidth=g.measureText('VBT').width;
-  const x=(240-lftWidth-vbtWidth)/2, y=60;
-  text(g,'LFT',x,y,sz,C.cyan,800);
-  text(g,'VBT',x+lftWidth,y,sz,C.yellow,800);
-  let sub='BY LIFTALYTICS';
-  g.font='700 10px Arial, Helvetica, sans-serif';
-  text(g,sub,(240-g.measureText(sub).width)/2,108,10,C.muted,700);
-  status(g); nextButton(g,'menu'); buttonA(g,'go');
-}
+const {C,box,line,text,status,nextButton,chrome,buttonA,drawSplash,SPLASH_WAVE_DURATION}=LFTVBTPreview.createDrawingHelpers(()=>({bleConnected,batteryPct,charging}));
 function drawReady(g){
   chrome(g,'menu');
   text(g,'READY',12,32,52,C.white,780);
