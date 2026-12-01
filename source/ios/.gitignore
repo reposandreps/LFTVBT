@@ -1,0 +1,5 @@
+DerivedData/
+*.xcuserstate
+xcuserdata/
+LFTVBT/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+*.ipa
