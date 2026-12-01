@@ -1,6 +1,6 @@
 # iPhone app
 
-Original source for [iOS 0.2 build 3](https://github.com/reposandreps/LFTVBT/releases/tag/ios-v0.2-b3-20261201), including its recording widget, Xcode project, icon generator and tests. The older build 2 source snapshot is not yet included. For normal installation use the [iPhone installation guide](../../docs/ios-installation.md).
+Original source for [iOS 0.2 build 3](https://github.com/reposandreps/LFTVBT/releases/tag/ios-v0.2-b3-20261201), including its recording widget, Xcode project, icon generator and tests. The [older build 2 source snapshot](https://github.com/reposandreps/LFTVBT/tree/475d0f732e78713acf85e6f42a28dba2a99e9901/source/ios) is also available. For normal installation use the [iPhone installation guide](../../docs/ios-installation.md).
 
 ## Build
 
