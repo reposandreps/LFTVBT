@@ -22,7 +22,7 @@ Already installed everything? See the [Android user guide](docs/lftvbt-user-guid
 
 ## Licence
 
-Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Separate permission is available for commercial use. See [licensing scope](LICENSING.md) for third-party rights and other materials. The full development source has not yet been published.
+Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Separate permission is available for commercial use. See [licensing scope](LICENSING.md) for third-party rights and other materials. [Source code and build instructions](source/) are available for developers; you do not need them to install LFTVBT.
 
 ## Get involved
 
