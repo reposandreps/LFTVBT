@@ -37,7 +37,7 @@ Export important recordings first. Download and open the new APK from the same p
 
 ## Connect
 
-Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow nearby-device access when prompted. On Android 11, Bluetooth scanning requires location permission while using the app. Select the matching device ID and connect in LFTVBT. No system Bluetooth pairing is needed.
+Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow nearby-device access when prompted. On Android 11, Bluetooth scanning requires location permission while using the app. Follow the [Android user guide](lftvbt-user-guide.md) to connect, calibrate, record and save your first set.
 
 ## If installation fails
 

@@ -154,13 +154,7 @@ See the [iOS release notes](https://github.com/reposandreps/LFTVBT/releases) for
 
 ## 6. Connect and record
 
-1. Switch on the M5StickS3 with [LFTVBT firmware installed](firmware-installation.md). Open LFTVBT and allow Bluetooth access. Disconnect any other phone or desktop collector from the sensor first.
-2. In **Session**, open **Choose M5 device**, tap **Scan for M5** and select the device with the matching ID on its screen. You do not need to pair in the iPhone's Bluetooth settings.
-3. Wait for **M5 · Connected**. Leave the optional RepOne reference off unless you have that device. Use **Calibration** for a stationary reference if needed; follow the on-screen positioning instructions.
-4. Tap **Start recording**. For a manual recording, tap **Stop & verify** when finished. Wait for **Saved** before switching off the sensor or closing the app.
-5. In **Recordings**, check the saved set. For raw data export, tap **Select verified**; this selects all verified sets. Tap **Clear** and select the specific sets you want if you only need some of them. Tap **Export** with the correct count, then choose **Save to Files** to keep the ZIP or share it with a researcher you trust. Keep original recordings until the transfer is confirmed.
-
-Camera recording is optional. Allow camera and add-only Photos access if you want to record and save training clips. Original video export is separate from the raw-data ZIP. LFTVBT does not automatically upload recordings.
+Follow the [iPhone user guide](ios-user-guide.md) to connect your M5StickS3, calibrate, record and save your first set. Keep your recordings for now; data submissions are not open yet.
 
 ## If something goes wrong
 

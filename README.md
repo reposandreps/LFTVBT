@@ -18,15 +18,17 @@ Already using AltStore? [Add LFTVBT to AltStore](https://altstore.io/source/repo
 
 [Releases and release notes](https://github.com/reposandreps/LFTVBT/releases)
 
+Already installed everything? See the [Android user guide](docs/lftvbt-user-guide.md) or [iPhone user guide](docs/ios-user-guide.md).
+
 ## Get involved
 
-Follow development, ask questions or contribute data through the LFTVBT community.
+Follow development, try LFTVBT and share your feedback in the community. [Find out how to get involved](docs/contributing-data.md). Keep your recordings for now; data submissions are not open yet.
 
 [**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
 
 ## Hardware
 
-LFTVBT uses the [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit). The [Watch Accessory Kit](https://shop.m5stack.com/products/watch-accessory-kit-for-m5stick-series) and [Clip-A-Brick Kit](https://shop.m5stack.com/products/m5stack-clip-a-brick-kit?variant=45762860155137) are mounting options still being tested.
+LFTVBT uses the [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit). The [mounting guide](docs/mounting-guide.md) shows what I use to attach it to the bar.
 
 ## Using VBT now
 
