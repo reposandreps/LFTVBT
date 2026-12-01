@@ -1,0 +1,31 @@
+{
+  "component": "firmware",
+  "version": "0.1.0",
+  "source_commit": "86f875c45ecd9885eca75ed092c1413deb0b87af",
+  "target": "sticks3-fifo-v4-lab",
+  "hardware": "M5StickS3",
+  "flash_size_bytes": 8388608,
+  "protocol": 4,
+  "parts": [
+    {
+      "path": "bootloader.bin",
+      "offset": 0,
+      "sha256": "1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343"
+    },
+    {
+      "path": "partitions.bin",
+      "offset": 32768,
+      "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+    },
+    {
+      "path": "boot_app0.bin",
+      "offset": 57344,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "firmware.bin",
+      "offset": 65536,
+      "sha256": "074d61dae2fcd999d6503629c04c17ca277d63a8ffc49b2bd683a8b39dc1d4e1"
+    }
+  ]
+}
