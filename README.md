@@ -22,7 +22,7 @@ Already installed everything? See the [Android user guide](docs/lftvbt-user-guid
 
 ## Licence
 
-Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Separate permission is available for commercial use. See [licensing scope](LICENSING.md) for third-party rights and other materials. [Source code and build instructions](source/) are available for developers; you do not need them to install LFTVBT.
+Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Separate permission is available for commercial use. See [licensing scope](LICENSING.md) for third-party rights and other materials.
 
 ## Get involved
 
@@ -37,3 +37,7 @@ LFTVBT uses the [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-
 ## Using VBT now
 
 Measure bar velocity with [QWIK VBT](https://qwik-vbt.com/) or a device such as the [RepOne Tether](https://www.reponestrength.com/tether). Use my free [Load-Velocity Profile Generator and testing protocol](https://strengthcoaching.online/resources/load-velocity-profile-generator) to estimate 1RM and build a relative-intensity reference table from your data.
+
+## For developers
+
+[Source code and build instructions](source/). You do not need these to install LFTVBT.
