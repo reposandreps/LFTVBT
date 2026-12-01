@@ -13,7 +13,7 @@ LFTVBT currently records raw motion data. It doesn't calculate bar speed yet. Re
 
 Switch on the M5StickS3 and open LFTVBT. Allow Bluetooth access (and location while using the app on Android 11).
 
-Under **Session**, choose the M5 with the same ID as the one on your device's screen and tap **Connect**. Wait until it says **Ready**. You don't need to pair it in your phone's Bluetooth settings.
+Under **Session**, open **Choose M5 device**, tap **Scan for M5** and select the device with the matching ID. The app connects when you select it. Wait until it says **Ready**. You don't need to pair it in your phone's Bluetooth settings.
 
 <img src="user-guide/images/app-session.svg" width="370" alt="Session screen before connecting">
 <img src="user-guide/images/app-connected.svg" width="370" alt="M5 connected and ready">
@@ -26,7 +26,7 @@ If you also have a RepOne Tether, turn on **RepOne reference** and connect it se
 
 ## Calibration
 
-Open **Calibration** and choose Basic (one position), Standard (three) or Extended (six). Follow the pictures in the app and hold the device still for each five-second recording. Repeat any positions the app flags.
+Open **Calibration** and choose Basic (one position), Standard (three) or Extended (six). Follow the pictures in the app and tap **Record pose · 5 s** and hold the device still for each recording. Repeat any positions the app flags.
 
 <img src="user-guide/images/app-calibration.svg" width="370" alt="Calibration screen">
 
@@ -61,13 +61,13 @@ Open **Recordings** to check your sets and edit their details.
 
 <img src="user-guide/images/app-recordings.svg" width="500" alt="Recordings and export controls">
 
-Select the sets you want (or tap **Select verified**). You can also select your calibration recordings. Tap **Export** and save the ZIP somewhere on your phone. To save a video separately, open its set and use the video export or gallery option.
+Select the sets you want (or tap **Select verified**). To include calibration recordings, open **Calibration captures** and tap **Select verified calibration**. Tap **Export** and save the ZIP somewhere on your phone. To save a video separately, open its set and use the video export or gallery option.
 
 **Keep your recordings for now.** We're not accepting data submissions yet. Please don't send recordings, videos or diagnostic files to the project, even in private messages. The app doesn't upload anything automatically.
 
 ## Having trouble?
 
-If the M5 disconnects during a recording, keep it switched on, reconnect to the same device and use **Stop & recover original M5 session** if offered. Don't start a new set or reset the M5 first. Keep failed recordings too.
+If the M5 disconnects during a recording, keep it switched on, reconnect to the same device and use **Stop & recover original** if offered. Don't start a new set or reset the M5 first. Keep failed recordings too.
 
 If you have questions, [join the Discord](https://discord.gg/b9uUA4tuAM). Let me know what happened, which app and firmware versions you're using and any error message. Hide personal details in screenshots.
 

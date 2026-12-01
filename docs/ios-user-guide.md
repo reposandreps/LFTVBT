@@ -7,7 +7,7 @@ status: current
 
 Already installed the [app](ios-installation.md) and [firmware](firmware-installation.md)? Here's how to record your first set. For the hardware, see the [mounting guide](mounting-guide.md).
 
-LFTVBT currently records raw motion data, not validated bar speeds. RepOne and video are optional.
+LFTVBT currently records raw motion data. It doesn't calculate bar speed yet. RepOne and video are optional.
 
 ## Connect your device
 
@@ -47,7 +47,7 @@ The original clip stays in the app. **Automatically save videos to Photos** also
 
 ## Save your recordings
 
-Open **Recordings** to check your sets and edit their details. Tap **Select verified** to select all saved sets, or choose individual ones. You can also select calibration recordings.
+Open **Recordings** to check your sets and edit their details. Tap **Select verified** to select all saved sets, or choose individual ones. To include calibration recordings, open **Calibration captures** and tap **Select verified calibration**.
 
 <img src="ios-user-guide/images/05-recordings.svg" width="300" alt="Recordings and export controls">
 
