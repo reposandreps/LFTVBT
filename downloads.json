@@ -1,5 +1,12 @@
 {
-  "android": null,
+  "android": {
+    "version": "0.1.1",
+    "version_code": 3,
+    "url": "https://github.com/reposandreps/LFTVBT/releases/download/android-v0.1.1/LFTVBT.apk",
+    "sha256": "7731535301fc60588f6af6e2bb45564f5a4688fcd8f4feba66a57268989262ac",
+    "min_android": 11,
+    "protocol": 4
+  },
   "firmware": {
     "version": "0.1.0",
     "manifest": "firmware/firmware-v0.1.0/manifest.json",
