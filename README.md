@@ -12,7 +12,9 @@ LFTVBT is an experimental project to turn an affordable, compact device into a c
 
 [**Install or update LFTVBT →**](https://reposandreps.github.io/LFTVBT/get-started.html)
 
-Installation guides: [Android](docs/android-installation.md) · [iPhone](docs/ios-installation.md) · [M5StickS3 firmware](docs/firmware-installation.md)
+**First time?** Install the [M5StickS3 firmware](docs/firmware-installation.md), then install the [Android app](docs/android-installation.md) (Android 11+) or [iPhone app](docs/ios-installation.md) (iOS 17+, free AltStore Classic).
+
+Already using AltStore? [Add LFTVBT to AltStore](https://altstore.io/source/reposandreps.github.io/LFTVBT/altstore.json) or [refresh and update](docs/ios-installation.md#5-keep-lftvbt-working-and-install-updates).
 
 [Releases and release notes](https://github.com/reposandreps/LFTVBT/releases)
 

@@ -36,11 +36,25 @@ section{padding:18px;border:1px solid #294154;border-radius:12px;background:#121
 <a id="android-button" class="action" hidden>Download Android app</a>
 <p id="android-details" class="meta" hidden></p>
 </section>
-<section id="iphone"><h2>iPhone</h2><p>Use AltStore to install and refresh the experimental iPhone app.</p><a class="action" href="https://github.com/reposandreps/LFTVBT/blob/main/docs/ios-installation.md">iPhone installation guide</a></section>
+<section id="iphone"><h2>iPhone app</h2><p>iOS 17 or newer. Free installation using AltStore Classic; no paid Apple Developer membership. Initial setup requires a Mac or Windows PC and a USB data cable.</p><p><a class="action" href="https://github.com/reposandreps/LFTVBT/blob/main/docs/ios-installation.md">iPhone installation guide</a></p><p>Already set up AltStore? <a href="https://altstore.io/source/reposandreps.github.io/LFTVBT/altstore.json">Add LFTVBT to AltStore</a> on your iPhone, or <a href="https://github.com/reposandreps/LFTVBT/blob/main/docs/ios-installation.md#5-keep-lftvbt-working-and-install-updates">refresh or update</a>.</p><p id="iphone-details" class="meta" hidden></p><p class="meta">Refresh your apps every seven days. Do not delete LFTVBT before updating; this can delete recordings.</p></section>
 <section id="help"><h2>Guides and support</h2><p><a href="https://discord.gg/b9uUA4tuAM">Apply to join the LFTVBT Discord</a> · <a href="https://github.com/reposandreps/LFTVBT/releases">Releases, release notes and checksums</a></p></section>
 <noscript><p>Enable JavaScript to load current downloads and the firmware installer.</p></noscript>
 </main>
 <script>
+// The AltStore source is the single source of truth for the current iOS build.
+(async function () {
+  try {
+    const response = await fetch("altstore.json", {cache:"no-cache"});
+    if (!response.ok) return;
+    const source = await response.json();
+    const app = source.apps.find(app => app.bundleIdentifier === "org.lftvbt.collector");
+    const version = app?.versions?.[0];
+    if (!version || !/^\d+\.\d+(?:\.\d+)?$/.test(version.version) || !/^\d+$/.test(version.buildVersion) || version.minOSVersion !== "17.0") return;
+    const details = document.getElementById("iphone-details");
+    details.textContent = "Version " + version.version + " (build " + version.buildVersion + ") · Experimental";
+    details.hidden = false;
+  } catch (_) { /* The guide and source links remain available. */ }
+})();
 (async function () {
   try {
     const response = await fetch("downloads.json", {cache:"no-cache"});
