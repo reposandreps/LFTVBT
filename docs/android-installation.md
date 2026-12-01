@@ -31,13 +31,13 @@ You need Android 11 or newer. LFTVBT is an experimental data collector, not a va
 
 ## Update
 
-Export important recordings first. Download and open the new APK from the same page. Confirm that Android offers an update to the existing LFTVBT app, then tap **Install** or **Update**. Do not uninstall LFTVBT, as this can delete your recordings. Check that they are still present afterwards.
+Export important recordings first. Download and open the new APK from the same page. Confirm that Android offers an update to the existing LFTVBT app, then tap **Install** or **Update**. Follow the same permission and Play Protect prompts if they appear again. Do not uninstall LFTVBT, as this can delete your recordings. Check that they are still present afterwards.
 
 <img src="android-guide/images/update-confirm.png" width="360" alt="Android asks to update LFTVBT and says existing data will not be lost">
 
 ## Connect
 
-Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow nearby-device access when prompted. Select the matching device ID and connect in LFTVBT. No system Bluetooth pairing is needed.
+Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and allow nearby-device access when prompted. On Android 11, Bluetooth scanning requires location permission while using the app. Select the matching device ID and connect in LFTVBT. No system Bluetooth pairing is needed.
 
 ## If installation fails
 
