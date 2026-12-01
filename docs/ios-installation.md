@@ -5,9 +5,9 @@ status: current
 
 # Install LFTVBT on your iPhone
 
-[Project overview](../README.md) · [Refresh or update](#5-keep-lftvbt-working-and-install-updates) · [Troubleshooting](#if-something-goes-wrong)
+[All installation options](https://reposandreps.github.io/LFTVBT/get-started.html) · [Device firmware](firmware-installation.md) · [Refresh or update](#5-keep-lftvbt-working-and-install-updates) · [Troubleshooting](#if-something-goes-wrong)
 
-Install the experimental LFTVBT iPhone app using **AltStore Classic**. Installation is free. No paid Apple Developer membership or jailbreak is required.
+Install LFTVBT using **AltStore Classic** for free, without a paid Apple Developer membership or jailbreak. LFTVBT is an experimental data collector, not a validated velocity meter.
 
 ## Before you start
 
@@ -126,7 +126,6 @@ Once the source is added:
 
 4. Check **My Apps** in AltStore. Both AltStore and LFTVBT should be listed as active.
 
-LFTVBT is an experimental data collector, not a validated velocity meter.
 
 ## 5. Keep LFTVBT working and install updates
 
@@ -169,4 +168,4 @@ For further AltStore help, see the [official troubleshooting guide](https://faq.
 
 ---
 
-Setup screenshots are linked from the official [AltStore documentation](https://faq.altstore.io/), including the Developer Mode image credited there to 9to5Mac. The LFTVBT listing is a cropped screenshot from our actual iPhone installation.
+Setup screenshots are linked from the official [AltStore documentation](https://faq.altstore.io/), including the Developer Mode image credited there to 9to5Mac.
