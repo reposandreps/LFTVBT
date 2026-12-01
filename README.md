@@ -20,6 +20,10 @@ Already using AltStore? [Add LFTVBT to AltStore](https://altstore.io/source/repo
 
 Already installed everything? See the [Android user guide](docs/lftvbt-user-guide.md) or [iPhone user guide](docs/ios-user-guide.md).
 
+## Licence
+
+Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Separate permission is available for commercial use. See [licensing scope](LICENSING.md) for third-party rights and other materials. The full development source has not yet been published.
+
 ## Get involved
 
 Follow development, try LFTVBT and share your feedback in the community. [Find out how to get involved](docs/contributing-data.md). Keep your recordings for now; data submissions are not open yet.
