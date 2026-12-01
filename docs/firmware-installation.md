@@ -36,3 +36,5 @@ You need an **M5StickS3** (not an M5StickC or another model), a computer with Ch
 Try another USB data cable or USB port, and close other programs connected to the device. If it still fails or does not start after installation, leave it connected and ask for help before erasing or attempting recovery.
 
 [Release notes and checksums](https://github.com/reposandreps/LFTVBT/releases) · [Testing community](https://discord.gg/b9uUA4tuAM)
+
+Once your firmware is installed, follow the [mounting guide](mounting-guide.md) and the [Android user guide](lftvbt-user-guide.md) or [iPhone user guide](ios-user-guide.md).
