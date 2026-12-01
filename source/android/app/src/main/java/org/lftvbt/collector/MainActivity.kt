@@ -1143,7 +1143,7 @@ private fun RecordingsScreen(onExportBusy: (Boolean) -> Unit) {
 
 private data class SavedTrial(val prefix: String, val draft: SessionDraft, val integrity: String,
                               val time: String, val duration: String, val reference: JSONObject?,
-                              valcalibration: Boolean, val calibrationLabel: String, val result: JSONObject?) {
+                              val calibration: Boolean, val calibrationLabel: String, val result: JSONObject?) {
     val summary get() = listOfNotNull(
         draft.loadKg.takeIf { it.isNotBlank() }?.let { "$it kg" },
         draft.repetitions.takeIf { it.isNotBlank() }?.let { "× $it" },
