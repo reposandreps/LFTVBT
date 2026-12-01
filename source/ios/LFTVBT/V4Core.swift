@@ -9,27 +9,6 @@ import Glibc
 enum V4Error: Error, LocalizedError {
     case invalid(String)
     var errorDescription: String? { switch self { case .invalid(let message): return message } }
-
-    // The result sidecar stores localizedDescription; retain native ATT/CB error
-    // identity and the operation here without changing receiver retry policy.
-    static func bluetooth(_ error: Error, operation: String) -> V4Error {
-        let native = error as NSError
-        return .invalid("Bluetooth \(operation): \(native.localizedDescription) [\(native.domain) \(native.code)]")
-    }
-}
-
-// Advisory only: actual file writes remain authoritative. A full drive may
-// prevent even a short recording; an open-ended recording has no fixed size.
-enum CaptureStorage {
-    static let warningThreshold = 512 * 1024 * 1024
-    static func warning(availableBytes: Int?) -> String? {
-        guard let availableBytes, availableBytes < warningThreshold else { return nil }
-        return "Low device storage (less than 512 MiB free). Free space before recording, especially video."
-    }
-    static func warning(directory: URL) -> String? {
-        let attributes = try? FileManager.default.attributesOfFileSystem(forPath: directory.path)
-        return warning(availableBytes: (attributes?[.systemFreeSize] as? NSNumber)?.intValue)
-    }
 }
 
 func requireV4(_ condition: Bool, _ message: String) throws {

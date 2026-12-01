@@ -110,11 +110,7 @@ struct CalibrationRun {
     var active = false
     var captures: [String:String] = [:]
     var directions: [String:[Double]] = [:]
-    var message = ""
-    func displayMessage(connected: Bool) -> String {
-        if !message.isEmpty { return message }
-        return connected ? "Position the device and hold it still" : "Connect M5 in Session"
-    }
+    var message = "Connect M5 in Session"
     var poses: [String] { CalibrationQuality.poses(mode) }
     var next: String? { captures.count < poses.count ? poses[captures.count] : nil }
     var complete: Bool { captures.count == poses.count }

@@ -284,16 +284,12 @@ func reject(_ label: String, _ action: () throws -> Void) throws {
             reading.report["window_samples"] as? Int == 2400, "Stationary calibration")
         try requireV4(CalibrationQuality.poseWarning(mode:"Extended",pose:"opposite_back",direction:[0,0,-1],previous:["back":[0,0,1]]) == nil, "Opposite pose")
         try requireV4(CalibrationQuality.poseWarning(mode:"Standard",pose:"long_edge",direction:[0,0,1],previous:["back":[0,0,1]]) != nil, "Reject same axis")
-        let initialRun = CalibrationRun()
-        try requireV4(initialRun.displayMessage(connected:false) == "Connect M5 in Session", "Disconnected calibration prompt")
-        try requireV4(initialRun.displayMessage(connected:true) == "Position the device and hold it still", "Connected calibration prompt")
         var run = CalibrationRun(mode:"Extended",active:true)
         for (pose, direction) in zip(run.poses, [[0.0,0,1],[1,0,0],[0,1,0],[0,0,-1],[-1,0,0],[0,-1,0]]) {
             try requireV4(CalibrationQuality.poseWarning(mode:run.mode,pose:pose,direction:direction,previous:run.directions) == nil, "Pose sequence")
             try run.accept(pose,prefix:pose,direction:direction)
         }
         try requireV4(run.complete && !run.active, "Extended sequence completion")
-        try requireV4(run.displayMessage(connected:true) == run.message, "Preserve completion message")
         try durableDictionary(reading.report,to:V4CaptureStore.url(directory,cal,".calibration.json"))
         try V4Bundle.export(directory:directory,prefixes:[cal],to:output.appendingPathComponent("calibration.zip"))
         raw[0] ^= 1

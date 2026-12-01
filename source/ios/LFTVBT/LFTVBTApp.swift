@@ -121,7 +121,6 @@ final class CollectorModel: ObservableObject {
         }
     }
     func foregrounded() {
-        refreshStorage()
         if busy { keepDisplayAwake(true) }
         Task { await gallery.publishPending(directory) }
     }
@@ -148,8 +147,6 @@ final class CollectorModel: ObservableObject {
     @Published var exporting = false
     @Published var shareFile: ShareFile?
     @Published var error: String?
-    @Published private(set) var storageWarning: String?
-    func refreshStorage() { storageWarning = CaptureStorage.warning(directory: directory) }
     var nextNumber: String { draft.setNumber.isEmpty ? String(suggestedNumbers[TrialAnnotation.exerciseKey(draft.exercise)] ?? 1) : draft.setNumber }
     var resting: Bool { restSince != nil && !busy }
     var restElapsed: Int { restSince.map { max(0, Int(ProcessInfo.processInfo.systemUptime - $0)) } ?? 0 }
@@ -224,7 +221,6 @@ final class CollectorModel: ObservableObject {
     }
 
     func refresh() {
-        refreshStorage()
         let captures = SavedCapture.list(in:directory)
         annotationIndex = TrialAnnotation.index(directory)
         referenceIndex = [:]
@@ -624,14 +620,11 @@ struct CollectorView: View {
                 Text("Session").font(.system(size: 26, weight: .bold)).foregroundStyle(light)
                 Spacer()
                 Text("Next · set " + model.nextNumber).font(.system(size: 14)).foregroundStyle(subtle)
-                outline("Camera",pill:true) { model.refreshStorage(); camera.show() }.frame(width: 96).disabled(model.busy || model.calibration.active || camera.preparing || model.phase == "Interrupted")
+                outline("Camera",pill:true) { camera.show() }.frame(width: 96).disabled(model.busy || model.calibration.active || camera.preparing || model.phase == "Interrupted")
             }
             HStack(alignment: .top, spacing: 9) {
                 recordingCard.frame(maxWidth: .infinity)
                 deviceCard.frame(maxWidth: .infinity)
-            }
-            if !model.busy, let warning = model.storageWarning {
-                Text(warning).font(.caption).foregroundStyle(yellow).frame(maxWidth:.infinity,alignment:.leading)
             }
             if camera.status.hasPrefix("Camera permission") { Text(camera.status).font(.caption).foregroundStyle(yellow) }
             if !bluetooth.ready && !model.busy && !model.calibration.active { discovery }
@@ -848,9 +841,6 @@ struct CollectorView: View {
                 }.frame(maxWidth:.infinity,alignment:.leading)
                 cameraRecordAction
             }
-            if !model.busy, let warning = model.storageWarning {
-                Text(warning).font(.caption).foregroundStyle(yellow)
-            }
             Text("Raw M5 and original video recorded independently").font(.system(size:14)).foregroundStyle(subtle)
         }.padding(12).background(navy.opacity(0.9),in:RoundedRectangle(cornerRadius:14))
     }
@@ -915,7 +905,7 @@ struct CollectorView: View {
                     else { model.recordCalibration() }
                 }
                 if run.active { outline("Cancel sequence") { model.cancelCalibration() }.disabled(model.busy) }
-                Text(run.displayMessage(connected: bluetooth.ready)).font(.system(size: 14)).foregroundStyle(subtle)
+                Text(run.message).font(.system(size: 14)).foregroundStyle(subtle)
             }.card(inset:12)
             VStack(alignment: .leading, spacing: 9) {
                 Text("Completed poses").font(.system(size: 20, weight: .bold))

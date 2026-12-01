@@ -77,7 +77,6 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
         // Reuse the normal discovery/STATUS qualification, including a
         // previously subscribed DATA characteristic.
         restoredConnection = true; restorationPending = true
-        armConnectionTimeout()
         continueRestoration()
     }
 
@@ -139,6 +138,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
         }
         stopScan()
         generation += 1
+        let token = generation
         target = peripheral; peripheral.delegate = self
         restoredConnection = false; restorationPending = false
         connecting = true; ready = false
@@ -146,13 +146,6 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
         connectionText = "Connecting"
         resetPackets()
         central.connect(peripheral, options: nil)
-        armConnectionTimeout()
-    }
-
-    // Both restored and ordinary links must leave Connecting if discovery or
-    // STATUS qualification never completes; generation rejects stale timers.
-    private func armConnectionTimeout() {
-        let token = generation
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: 15_000_000_000)
             guard let self, self.generation == token, self.connecting else { return }
@@ -172,7 +165,6 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
     private func clearConnection(message: String) {
         generation += 1
         ready = false; connecting = false
-        restorationPending = false; restoredConnection = false
         target = nil
         dataChar = nil; controlChar = nil; statusChar = nil; temperatureChar = nil; batteryChar = nil
         discoveryPending = []
@@ -187,7 +179,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
     }
 
     private func invalidate(_ message: String) {
-        if let peripheral = target, peripheral.state != .disconnected {
+        if let peripheral = target {
             disconnecting = peripheral.identifier
             central.cancelPeripheralConnection(peripheral)
         }
@@ -202,20 +194,20 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
         if disconnecting == peripheral.identifier { disconnecting = nil }
         guard target === peripheral else { return }
-        clearConnection(message: error.map { V4Error.bluetooth($0, operation: "connect").localizedDescription } ?? "Connection failed")
+        clearConnection(message: error?.localizedDescription ?? "Connection failed")
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
         if disconnecting == peripheral.identifier { disconnecting = nil }
         guard target === peripheral else { return }
-        clearConnection(message: error.map { V4Error.bluetooth($0, operation: "disconnect").localizedDescription } ?? "Disconnected")
+        clearConnection(message: error?.localizedDescription ?? "Disconnected")
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard target === peripheral else { return }
         guard error == nil, let services = peripheral.services,
               services.contains(where: { $0.uuid == serviceID }) else {
-            invalidate(error.map { V4Error.bluetooth($0, operation: "service discovery").localizedDescription } ?? "M5 v4 service unavailable"); return
+            invalidate("M5 v4 service unavailable"); return
         }
         discoveryPending = Set(services.filter { $0.uuid == serviceID || $0.uuid == batteryServiceID }.map { $0.uuid })
         for service in services {
@@ -231,7 +223,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
         guard target === peripheral, discoveryPending.contains(service.uuid) else { return }
         if service.uuid == serviceID {
-            if let error { invalidate(V4Error.bluetooth(error, operation: "characteristic discovery").localizedDescription); return }
+            guard error == nil else { invalidate("M5 characteristic discovery failed"); return }
             for characteristic in service.characteristics ?? [] {
                 switch characteristic.uuid {
                 case CBUUID(string: V4Wire.data): dataChar = characteristic
@@ -276,7 +268,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
         guard let op = pending, op.operation == operation, op.characteristic == characteristic.uuid else { return }
         pending = nil
         operationTimeout?.cancel(); operationTimeout = nil
-        if let error { op.continuation.resume(throwing: V4Error.bluetooth(error, operation: "\(operation) \(characteristic.uuid.uuidString)")) }
+        if let error { op.continuation.resume(throwing: error) }
         else { op.continuation.resume(returning: value) }
     }
 
@@ -287,7 +279,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
                 overflowed = true
                 let waiter = packetWaiter; packetWaiter = nil
                 packetTimeout?.cancel(); packetTimeout = nil
-                waiter?.1.resume(throwing: error.map { V4Error.bluetooth($0, operation: "DATA notification") } ?? V4Error.invalid("DATA notification missing value"))
+                waiter?.1.resume(throwing: V4Error.invalid("DATA notification error"))
                 return
             }
             // Wake the receiver directly from the CoreBluetooth delegate;
@@ -333,7 +325,7 @@ final class M5Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate, C
                 guard let self, self.pending?.id == id else { return }
                 // Retire the whole link before another request can confuse a
                 // late callback with a newer ATT transaction.
-                self.invalidate("Bluetooth \(operation) \(characteristic.uuid.uuidString) timed out; reconnect")
+                self.invalidate("Bluetooth operation timed out; reconnect")
             }
         }
     }

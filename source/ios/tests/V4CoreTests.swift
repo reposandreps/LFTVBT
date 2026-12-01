@@ -16,14 +16,6 @@ struct V4CoreTests {
             do { try f() } catch { return }
             throw V4Error.invalid("Expected rejection")
         }
-        let threshold = CaptureStorage.warningThreshold
-        precondition(CaptureStorage.warning(availableBytes: nil) == nil)
-        precondition(CaptureStorage.warning(availableBytes: threshold) == nil)
-        precondition(CaptureStorage.warning(availableBytes: threshold - 1) != nil)
-        precondition(CaptureStorage.warning(availableBytes: 0) != nil)
-        let native = NSError(domain:"CBATTErrorDomain",code:17,userInfo:[NSLocalizedDescriptionKey:"Resources are insufficient."])
-        let diagnostic = V4Error.bluetooth(native,operation:"notify DATA").localizedDescription
-        precondition(diagnostic.contains("notify DATA") && diagnostic.contains("Resources are insufficient.") && diagnostic.contains("CBATTErrorDomain 17"))
         var crc = SourceCRC32()
         crc.update(Data("123456789".utf8))
         precondition(crc.value == 0xcbf43926)
