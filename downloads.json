@@ -1,4 +1,10 @@
 {
   "android": null,
-  "firmware": null
+  "firmware": {
+    "version": "0.1.0",
+    "manifest": "firmware/firmware-v0.1.0/manifest.json",
+    "sha256": "d19ead83667b9ce11677c2b7131c2dafe74a89afc6927be6550a78bd61c993eb",
+    "hardware": "M5StickS3",
+    "protocol": 4
+  }
 }
