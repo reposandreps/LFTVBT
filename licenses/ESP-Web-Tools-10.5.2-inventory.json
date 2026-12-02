@@ -1,0 +1,105 @@
+{
+  "scope": "Upstream locked package archive inventory, not exact bundled module retention",
+  "release": "10.5.2",
+  "lockfile_blob": "ec00a5b0c4375f6fb2c405286dbb05bb363d282e",
+  "packages": [
+    {
+      "name": "esp-web-tools",
+      "version": "10.5.2",
+      "url": "https://registry.npmjs.org/esp-web-tools/-/esp-web-tools-10.5.2.tgz",
+      "sha256": "35681b4f1910a95f51a592ad9701f059ff60d2902ad94df9e1ad7ee59ab6b7ca",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@improv-wifi/serial-sdk",
+      "version": "3.0.0",
+      "url": "https://registry.npmjs.org/@improv-wifi/serial-sdk/-/serial-sdk-3.0.0.tgz",
+      "sha256": "0276a0caf30511f5421b287084fbea127e334c1c772f5eb5f48976fbd65c232f",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@lit-labs/ssr-dom-shim",
+      "version": "1.2.0",
+      "url": "https://registry.npmjs.org/@lit-labs/ssr-dom-shim/-/ssr-dom-shim-1.2.0.tgz",
+      "sha256": "3d1c33630579bca363bcd4b1668b35ab6b6e08cdd6faf63dfeac72dc01434709",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "@lit/context",
+      "version": "1.1.6",
+      "url": "https://registry.npmjs.org/@lit/context/-/context-1.1.6.tgz",
+      "sha256": "3769992487fa39bc89649a6c6bff0ea25abca226ce1721dddb6ac1bd9b088565",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "@lit/reactive-element",
+      "version": "2.1.0",
+      "url": "https://registry.npmjs.org/@lit/reactive-element/-/reactive-element-2.1.0.tgz",
+      "sha256": "8c94d8b3e466d8591123a517c9eb9428966ac74fed5e811e8b58d7ae174f9b8d",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "@material/web",
+      "version": "2.5.0",
+      "url": "https://registry.npmjs.org/@material/web/-/web-2.5.0.tgz",
+      "sha256": "d2974cfab7e8249774c39d9cab22cd24cae9204a74c62b7cb40106c7bac798ed",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@types/trusted-types",
+      "version": "2.0.7",
+      "url": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
+      "sha256": "28521d6d9bcb45f9527cf45b9346e9e2142e81b17c6518229973df04044941d3",
+      "license": "MIT"
+    },
+    {
+      "name": "atob-lite",
+      "version": "2.0.0",
+      "url": "https://registry.npmjs.org/atob-lite/-/atob-lite-2.0.0.tgz",
+      "sha256": "c4b3fb3c6d9bf906c7dce92c6306951a01ebe09ded5a871bf2e0b326443abc5a",
+      "license": "MIT"
+    },
+    {
+      "name": "esptool-js",
+      "version": "0.7.0",
+      "url": "https://registry.npmjs.org/esptool-js/-/esptool-js-0.7.0.tgz",
+      "sha256": "9c7797cfbcac3a989ab85c52c9daaa65ffc0d538c273a055757b98bb846fdf1f",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "pako",
+      "version": "2.2.0",
+      "url": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz",
+      "sha256": "62510b5d8ce95dd70942540dd5e9360dcd5b475a5cfe525be27b26d2908a2d64",
+      "license": "(MIT AND Zlib)"
+    },
+    {
+      "name": "lit",
+      "version": "3.3.3",
+      "url": "https://registry.npmjs.org/lit/-/lit-3.3.3.tgz",
+      "sha256": "92f8d5bcd63e2d5efc41afd0a3d58a0a0f554ef826af9c8e368887c71949fd4d",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "lit-element",
+      "version": "4.2.0",
+      "url": "https://registry.npmjs.org/lit-element/-/lit-element-4.2.0.tgz",
+      "sha256": "c2bc3eb8de109ddf7eb15951d063a0983a215632c2be344613c0b9acd9028c06",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "lit-html",
+      "version": "3.3.0",
+      "url": "https://registry.npmjs.org/lit-html/-/lit-html-3.3.0.tgz",
+      "sha256": "4d9094f9db0e261b28e469073c0a9b51bb942507fda326db2cb53ee10c306942",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+      "license": "0BSD"
+    }
+  ]
+}
