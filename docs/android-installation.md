@@ -44,3 +44,5 @@ Switch on the M5StickS3 with LFTVBT firmware installed. Enable Bluetooth and all
 Check your Android version, free storage and that the download finished. If Android blocks the installation or update, ask for help before uninstalling the app or changing security settings.
 
 [Release notes and checksums](https://github.com/reposandreps/LFTVBT/releases) · [Testing community](https://discord.gg/b9uUA4tuAM)
+
+[Software licences and third-party notices](../THIRD_PARTY_NOTICES.md).

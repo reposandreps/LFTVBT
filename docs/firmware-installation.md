@@ -38,3 +38,5 @@ Try another USB data cable or USB port, and close other programs connected to th
 [Release notes and checksums](https://github.com/reposandreps/LFTVBT/releases) · [Testing community](https://discord.gg/b9uUA4tuAM)
 
 Once your firmware is installed, follow the [mounting guide](mounting-guide.md) and the [Android user guide](lftvbt-user-guide.md) or [iPhone user guide](ios-user-guide.md).
+
+[Software licences and third-party notices](../THIRD_PARTY_NOTICES.md).

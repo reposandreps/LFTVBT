@@ -38,4 +38,8 @@ The installer loads ESP Web Tools 10.5.2 from its upstream CDN, not a local copy
 
 Only the [original desktop source](source/firmware/receiver/) is publicly provided; no public desktop installer is offered. Python/Tkinter, Bleak and optional PyInstaller packaging dependencies are obtained separately by the developer. Their terms are not replaced by LFTVBT's licence. Before any desktop binary distribution, review the exact packaged Python, Tcl/Tk, Bleak, PyInstaller bootloader and transitive platform-specific runtime terms and include the applicable notices; a source requirements list is not a binary dependency inventory. Any earlier external distribution outside the public release catalogue requires its own review.
 
+## Documentation and images
+
+The mounting guide uses owner-supplied photographs; the installation and app guides include screenshots of LFTVBT, Android, iOS, AltStore and the ESP Web Tools installer. The README device splash image is an approved project image. See the [licensing scope](LICENSING.md): third-party interface artwork, hardware branding and trademarks are not granted under the software licence. Product names and screenshots are used for identification and installation guidance, not to imply endorsement. The project does not redistribute AltStore or AltServer themselves.
+
 These supplements do not change any existing APK, IPA or firmware image.
