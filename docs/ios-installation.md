@@ -177,3 +177,5 @@ For further AltStore help, see the [official troubleshooting guide](https://faq.
 ---
 
 Setup screenshots are linked from the official [AltStore documentation](https://faq.altstore.io/), including the Developer Mode image credited there to 9to5Mac.
+
+[Software licences and third-party notices](../THIRD_PARTY_NOTICES.md).
