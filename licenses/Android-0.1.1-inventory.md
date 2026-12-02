@@ -101,3 +101,7 @@ APK SHA-256: `7731535301fc60588f6af6e2bb45564f5a4688fcd8f4feba66a57268989262ac` 
 - Kotlin coroutines 1.11.0: [licence](Kotlinx-coroutines-1.11.0-LICENSE.txt) and [NOTICE](Kotlinx-coroutines-1.11.0-NOTICE.txt) from upstream commit `8564f65764d3d05893cec026c6e94250e2b23874`.
 
 See the [main notice index](../THIRD_PARTY_NOTICES.md) for audit status. Do not treat this inventory as exhaustive.
+
+## Maven verification
+
+[Machine-readable evidence](Android-0.1.1-maven-evidence.json) records official Maven coordinates, downloaded POM/AAR SHA-256 digests and native-entry comparisons. All 74 usable version markers have matching POMs; each declares Apache-2.0, and CameraX camera-core 1.4.2 additionally declares bundled libyuv (BSD-3-Clause). The remaining core-runtime marker contains task text rather than a version. All 12 shipped native files byte-match their upstream AAR entries: AndroidX graphics-path 1.0.1 supplies `libandroidx.graphics.path.so` (four ABIs), CameraX camera-core 1.4.2 supplies `libimage_processing_util_jni.so` and `libsurface_util_jni.so` (four ABIs each). Include [libyuv BSD terms](libyuv-LICENSE.txt) and [patent grant](libyuv-PATENTS.txt) from upstream. The exact vendored libyuv revision and any additional static toolchain-runtime/file-level terms remain to be established. This evidence does not establish the resolved graph or exact versions of unmarked Java/Kotlin artifacts.
