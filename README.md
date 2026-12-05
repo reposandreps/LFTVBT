@@ -4,7 +4,7 @@
 
 LFTVBT is an experimental project to turn an affordable, compact, barbell-mounted sensor into a convenient way to measure bar speed during strength training.
 
-You can already use the device and phone apps to record raw motion data from your training. I'm using this data to develop and validate velocity measurements. **LFTVBT is not yet a validated velocity meter.**
+The device and phone apps already record raw motion data from training to support the development and validation of velocity measurements. **LFTVBT is not yet a validated velocity meter.**
 
 [**Get started with LFTVBT →**](https://reposandreps.github.io/LFTVBT/get-started.html) · [Explore the interactive device preview](https://reposandreps.github.io/LFTVBT/)
 
@@ -13,7 +13,7 @@ You can already use the device and phone apps to record raw motion data from you
 ## What you need
 
 - An [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit) — the device that records movement.
-- A way to attach it securely to your barbell. The [mounting guide](docs/mounting-guide.md) shows the parts I use and how to put them together.
+- A way to attach it securely to your barbell (see the [mounting guide](docs/mounting-guide.md) for parts).
 - An Android phone (Android 11 or newer) or an iPhone (iOS 17 or newer).
 
 ## Set up LFTVBT
@@ -23,27 +23,23 @@ You can already use the device and phone apps to record raw motion data from you
 3. **Mount the device.** Follow the [mounting guide](docs/mounting-guide.md) to attach it securely to your barbell.
 4. **Record your first set.** Follow the [Android user guide](docs/lftvbt-user-guide.md) or [iPhone user guide](docs/ios-user-guide.md) to connect, calibrate and record your training.
 
-[**All installation and download options →**](https://reposandreps.github.io/LFTVBT/get-started.html)
-
 ## Get involved
 
-Help develop LFTVBT by trying the device and app, recording your normal training, sharing feedback or joining the discussion. You don't need a device or previous experience with velocity-based training to join the community.
+Help develop LFTVBT by trying it, recording your training or sharing feedback. You don't need a device or VBT experience to join the community.
 
 [**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
 
-[Find out how to get involved](docs/contributing-data.md). Keep your recordings for now; data submissions are not open yet.
+[Find out how to get involved](docs/contributing-data.md).
 
 ## Frequently asked questions
 
-### Can I measure bar speed with LFTVBT yet?
+### How can I measure bar speed in the meantime?
 
-Not as a validated velocity meter. The current apps record raw motion data so that accurate velocity measurements can be developed and tested.
-
-If you want to measure bar velocity now, you can use [QWIK VBT](https://qwik-vbt.com/) or a device such as the [RepOne Tether](https://www.reponestrength.com/tether). My free [Load-Velocity Profile Generator and testing protocol](https://strengthcoaching.online/resources/load-velocity-profile-generator) can help you estimate your 1RM and build a relative-intensity reference table from that data.
+You can use [QWIK VBT](https://qwik-vbt.com/) or a device such as the [RepOne Tether](https://www.reponestrength.com/tether). My free [Load-Velocity Profile Generator and testing protocol](https://strengthcoaching.online/resources/load-velocity-profile-generator) can help you estimate your 1RM and build a relative-intensity reference table from that data.
 
 ### How do I update LFTVBT?
 
-Visit the [Get Started page](https://reposandreps.github.io/LFTVBT/get-started.html) for the latest firmware and app downloads. See the [releases and release notes](https://github.com/reposandreps/LFTVBT/releases) for changes.
+Get the latest firmware and app downloads from the [Get Started page](https://reposandreps.github.io/LFTVBT/get-started.html). See the [release notes](https://github.com/reposandreps/LFTVBT/releases) for changes.
 
 Already using AltStore? [Add LFTVBT to AltStore](https://altstore.io/source/reposandreps.github.io/LFTVBT/altstore.json) or follow the [refresh and update instructions](docs/ios-installation.md#5-keep-lftvbt-working-and-install-updates).
 
@@ -55,7 +51,7 @@ No. Data sharing is optional, and the public apps do not upload recordings autom
 
 ### Do I need to build the software myself?
 
-No. Ready-to-install apps and firmware are available from the [Get Started page](https://reposandreps.github.io/LFTVBT/get-started.html). If you're interested in development, see the [source code and build instructions](source/).
+No. Ready-to-install apps and firmware are available above. Developers can find the [source code and build instructions](source/).
 
 ### What licence does LFTVBT use?
 
