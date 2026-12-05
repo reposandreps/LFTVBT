@@ -6,9 +6,6 @@ LFTVBT is an experimental project to turn an affordable, compact, barbell-mounte
 
 The device and phone apps already record raw motion data from training to support the development and validation of velocity measurements.
 
-> [!NOTE]
-> **LFTVBT is not yet a validated velocity meter.**
-
 <p align="center">
   <strong><a href="https://reposandreps.github.io/LFTVBT/get-started.html">Get started with LFTVBT →</a></strong>
   &nbsp;·&nbsp;
@@ -49,6 +46,16 @@ Attach the sensor securely to your barbell using the [mounting guide →](docs/m
 Connect, calibrate and record your training using the guide for your phone:
 
 [**Android user guide →**](docs/lftvbt-user-guide.md) · [**iPhone user guide →**](docs/ios-user-guide.md)
+
+## Project roadmap
+
+| Stage | Goal |
+| :--- | :--- |
+| **1. Device and apps — Available now** | Affordable barbell-mounted sensor, firmware and phone apps for recording training data. |
+| **2. Data collection — In progress** | Build a dataset of real training sets across exercises and lifting speeds, including comparisons with existing VBT devices and video-based measurements. |
+| **3. Velocity estimation — Planned** | Develop methods to turn sensor recordings into bar speed and per-repetition training metrics. |
+| **4. Accuracy testing — Planned** | Test and refine the measurements against reference systems across different exercises, loads and lifting speeds. |
+| **5. Everyday VBT — Planned** | Bring the resulting measurements into the device and apps for convenient, real-time velocity-based training. |
 
 ## Get involved
 
