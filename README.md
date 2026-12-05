@@ -1,27 +1,54 @@
 # LFTVBT
 
-**Making velocity-based training more accessible and convenient.**
+<p align="center"><strong>Making velocity-based training more accessible and convenient.</strong></p>
+
+<p align="center">
+  <img src="assets/lftvbt-device-splash.svg" width="520" alt="LFTVBT device concept showing the splash screen">
+</p>
 
 LFTVBT is an experimental project to turn an affordable, compact, barbell-mounted sensor into a convenient way to measure bar speed during strength training.
 
-The device and phone apps already record raw motion data from training to support the development and validation of velocity measurements. **LFTVBT is not yet a validated velocity meter.**
+The device and phone apps already record raw motion data from training to support the development and validation of velocity measurements.
 
-[**Get started with LFTVBT →**](https://reposandreps.github.io/LFTVBT/get-started.html) · [Explore the interactive device preview](https://reposandreps.github.io/LFTVBT/)
+> [!NOTE]
+> **LFTVBT is not yet a validated velocity meter.**
 
-![LFTVBT device concept showing the splash screen](assets/lftvbt-device-splash.svg)
+<p align="center">
+  <strong><a href="https://reposandreps.github.io/LFTVBT/get-started.html">Get started with LFTVBT →</a></strong>
+  &nbsp;·&nbsp;
+  <a href="https://reposandreps.github.io/LFTVBT/">Interactive device preview</a>
+</p>
 
 ## What you need
 
-- An [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit) — the device that records movement.
-- A way to attach it securely to your barbell (see the [mounting guide](docs/mounting-guide.md) for parts).
-- An Android phone (Android 11 or newer) or an iPhone (iOS 17 or newer).
+- **Sensor:** an [M5StickS3](https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit).
+- **Barbell mount:** see the [mounting guide](docs/mounting-guide.md) for parts.
+- **Phone:** Android 11+ or iOS 17+.
 
 ## Set up LFTVBT
 
-1. **Prepare the device.** Follow the [firmware installation guide](docs/firmware-installation.md) to install LFTVBT on your M5StickS3.
-2. **Install the phone app.** Follow the [Android installation guide](docs/android-installation.md) or [iPhone installation guide](docs/ios-installation.md). The iPhone app uses AltStore Classic, which is free; initial setup requires a Mac or Windows PC and a USB data cable.
-3. **Mount the device.** Follow the [mounting guide](docs/mounting-guide.md) to attach it securely to your barbell.
-4. **Record your first set.** Follow the [Android user guide](docs/lftvbt-user-guide.md) or [iPhone user guide](docs/ios-user-guide.md) to connect, calibrate and record your training.
+### 1. Prepare the device
+
+Install LFTVBT on your M5StickS3 using the [firmware installation guide →](docs/firmware-installation.md).
+
+### 2. Install the phone app
+
+| Android | iPhone |
+| :--- | :--- |
+| Android 11+ | iOS 17+ |
+| [Installation guide →](docs/android-installation.md) | [Installation guide →](docs/ios-installation.md) |
+
+The iPhone app uses AltStore Classic (free). Initial setup requires a Mac or Windows PC and a USB data cable.
+
+### 3. Mount the device
+
+Attach the sensor securely to your barbell using the [mounting guide →](docs/mounting-guide.md).
+
+### 4. Record your first set
+
+Connect, calibrate and record your training using the guide for your phone:
+
+[**Android user guide →**](docs/lftvbt-user-guide.md) · [**iPhone user guide →**](docs/ios-user-guide.md)
 
 ## Get involved
 
@@ -30,6 +57,9 @@ Help develop LFTVBT by trying it, recording your training or sharing feedback. Y
 [**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
 
 [Find out how to get involved](docs/contributing-data.md).
+
+
+---
 
 ## Frequently asked questions
 
