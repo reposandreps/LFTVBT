@@ -49,13 +49,9 @@ Connect, calibrate and record your training using the guide for your phone:
 
 ## Project roadmap
 
-| Stage | Goal |
-| :--- | :--- |
-| **1. Device and apps — Available now** | Affordable barbell-mounted sensor, firmware and phone apps for recording training data. |
-| **2. Data collection — In progress** | Build a dataset of real training sets across exercises and lifting speeds, including comparisons with existing VBT devices and video-based measurements. |
-| **3. Velocity estimation — Planned** | Develop methods to turn sensor recordings into bar speed and per-repetition training metrics. |
-| **4. Accuracy testing — Planned** | Test and refine the measurements against reference systems across different exercises, loads and lifting speeds. |
-| **5. Everyday VBT — Planned** | Bring the resulting measurements into the device and apps for convenient, real-time velocity-based training. |
+<p align="center">
+  <img src="assets/lftvbt-roadmap.svg" width="520" alt="LFTVBT roadmap: 1. Device and apps available now — sensor, firmware and training data recording. 2. Data collection in progress — real lifts, existing VBT devices and video measurements. 3. Velocity estimation planned — bar speed and per-repetition metrics. 4. Accuracy testing planned — comparisons across exercises, loads and lifting speeds. 5. Everyday VBT planned — real-time bar speed in the device and apps.">
+</p>
 
 ## Get involved
 
