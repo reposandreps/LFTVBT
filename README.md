@@ -2,10 +2,6 @@
 
 <p align="center"><strong>Making velocity-based training more accessible and convenient.</strong></p>
 
-<p align="center">
-  <img src="assets/lftvbt-device-splash.svg" width="520" alt="LFTVBT device concept showing the splash screen">
-</p>
-
 LFTVBT is an experimental project to turn an affordable, compact, barbell-mounted sensor into a convenient way to measure bar speed during strength training.
 
 The device and phone apps already record raw motion data from training to support the development and validation of velocity measurements.
@@ -17,6 +13,10 @@ The device and phone apps already record raw motion data from training to suppor
   <strong><a href="https://reposandreps.github.io/LFTVBT/get-started.html">Get started with LFTVBT →</a></strong>
   &nbsp;·&nbsp;
   <a href="https://reposandreps.github.io/LFTVBT/">Interactive device preview</a>
+</p>
+
+<p align="center">
+  <img src="assets/lftvbt-device-splash.svg" width="520" alt="LFTVBT device concept showing the splash screen">
 </p>
 
 ## What you need
@@ -57,7 +57,6 @@ Help develop LFTVBT by trying it, recording your training or sharing feedback. Y
 [**Apply to join the LFTVBT Discord →**](https://discord.gg/b9uUA4tuAM)
 
 [Find out how to get involved](docs/contributing-data.md).
-
 
 ---
 
