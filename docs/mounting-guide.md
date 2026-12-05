@@ -33,7 +33,7 @@ Wrap the strap snugly around the bar, with the device running lengthways along i
 
 ## Alternative: strap over the device
 
-For deadlifts, other lifts with substantial vibration, or very smooth bars, I sometimes route the strap directly over the M5StickS3 and around the bar instead of threading it through the watch attachment. This holds the device down against the mount without relying on the watch attachment's clips to resist the full strap tension.
+For deadlifts, other lifts with substantial vibration, or very smooth bars, I sometimes route the strap directly over the M5StickS3 and around the bar instead of only threading it through the watch attachment. This holds the device down against the mount without relying on the watch attachment's clips to resist the full strap tension.
 
 <img src="mounting-guide/images/strap-over-device.svg" width="480" alt="Blue Velcro strap routed over the M5StickS3 and around the barbell">
 
