@@ -65,11 +65,15 @@ Help develop LFTVBT by trying it, recording your training or sharing feedback. Y
 
 ## Frequently asked questions
 
-### How can I measure bar speed in the meantime?
+<details>
+<summary><strong>How can I measure bar speed in the meantime?</strong></summary>
 
 You can use [QWIK VBT](https://qwik-vbt.com/) or a device such as the [RepOne Tether](https://www.reponestrength.com/tether). My free [Load-Velocity Profile Generator and testing protocol](https://strengthcoaching.online/resources/load-velocity-profile-generator) can help you estimate your 1RM and build a relative-intensity reference table from that data.
 
-### How do I update LFTVBT?
+</details>
+
+<details>
+<summary><strong>How do I update LFTVBT?</strong></summary>
 
 Get the latest firmware and app downloads from the [Get Started page](https://reposandreps.github.io/LFTVBT/get-started.html). See the [release notes](https://github.com/reposandreps/LFTVBT/releases) for changes.
 
@@ -77,14 +81,25 @@ Already using AltStore? [Add LFTVBT to AltStore](https://altstore.io/source/repo
 
 Export important recordings before updating. Do not uninstall the app to update it, as this can delete your recordings.
 
-### Do I need to share my training data?
+</details>
+
+<details>
+<summary><strong>Do I need to share my training data?</strong></summary>
 
 No. Data sharing is optional, and the public apps do not upload recordings automatically. Data submissions are not open yet; please keep recordings and any videos on your own phone or storage. See the [contribution guide](docs/contributing-data.md) for details.
 
-### Do I need to build the software myself?
+</details>
+
+<details>
+<summary><strong>Do I need to build the software myself?</strong></summary>
 
 No. Ready-to-install apps and firmware are available above. Developers can find the [source code and build instructions](source/).
 
-### What licence does LFTVBT use?
+</details>
+
+<details>
+<summary><strong>What licence does LFTVBT use?</strong></summary>
 
 Original LFTVBT software is offered under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use outside the licence's permissions requires separate permission. See the [licensing scope](LICENSING.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for details.
+
+</details>
